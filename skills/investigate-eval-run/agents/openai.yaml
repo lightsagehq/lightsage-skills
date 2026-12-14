@@ -1,0 +1,15 @@
+interface:
+  display_name: "Investigate Eval Run"
+  short_description: "Explain what an agent did in a run"
+  default_prompt: "Use $investigate-eval-run to show me step by step what the agent did in my latest failed eval."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "lightsage"
+      description: "Lightsage eval run, result and trace tools"
+      transport: "streamable_http"
+      url: "https://mcp.lightsage.com/mcp"
+
+policy:
+  allow_implicit_invocation: true

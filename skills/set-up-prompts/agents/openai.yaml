@@ -1,0 +1,15 @@
+interface:
+  display_name: "Set Up Prompts"
+  short_description: "Draft, review and save tracked prompts"
+  default_prompt: "Use $set-up-prompts to set up prompts that track how AI assistants recommend my product."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "lightsage"
+      description: "Lightsage prompt, topic, target and schedule tools"
+      transport: "streamable_http"
+      url: "https://mcp.lightsage.com/mcp"
+
+policy:
+  allow_implicit_invocation: true

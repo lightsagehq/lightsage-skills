@@ -1,0 +1,15 @@
+interface:
+  display_name: "Run Evals"
+  short_description: "Run evals and prompts with a cost check"
+  default_prompt: "Use $run-evals to rerun my latest eval on one agent and summarize the results."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "lightsage"
+      description: "Lightsage eval run and prompt run tools"
+      transport: "streamable_http"
+      url: "https://mcp.lightsage.com/mcp"
+
+policy:
+  allow_implicit_invocation: true

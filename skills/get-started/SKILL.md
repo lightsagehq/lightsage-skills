@@ -31,10 +31,15 @@ Ask what the user wants to do if they have not said, then hand off:
   prompt runs. Use `from-prompt-runs-to-actions`.
 - **Find out why an eval failed or regressed and what to change** — use
   `from-eval-runs-to-actions`.
+- **Start tracking prompts, or change which platforms run them and how
+  often** — use `set-up-prompts`.
+- **Run or rerun an eval or prompts now** — use `run-evals`.
+- **See step by step what an agent did in one eval run** — use
+  `investigate-eval-run`.
 - **Work from a terminal, a shell script, or CI** — point the user to the
   Lightsage CLI documentation at https://lightsage.com/docs, and only when they
   explicitly ask for the command line.
 
 If the organization has no prompt runs or eval runs yet, say so plainly and
-tell the user to set them up in the Lightsage dashboard at
-https://app.lightsage.com before running an analysis.
+offer `set-up-prompts`, or point to the Lightsage dashboard at
+https://app.lightsage.com to set up evals.

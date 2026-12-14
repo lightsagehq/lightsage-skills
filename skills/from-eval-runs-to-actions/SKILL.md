@@ -57,9 +57,11 @@ not create the schedule.
 3. Focus on failing results and meaningful regressions, and keep only enough
    passing results to form a useful control.
 4. Correlate the judge's `failure_reasons` and per-criterion verdicts with the
-   prompt and stored analysis. When those do not explain the failure, use the
-   available **retrieve eval run trace** operation for the attempt's tool
-   calls, commands, and errors.
+   prompt and stored analysis. When those do not explain the failure, read
+   the attempt's trace with `investigate-eval-run`, which pages through the
+   whole trace and returns the agent's steps and the step where it went
+   wrong. Use its result as evidence here rather than reading raw trace
+   events yourself.
 5. Cluster repeated failure signatures before prioritizing fixes.
 
 For an Agent Preference comparison, each result's `preference_result` reports
