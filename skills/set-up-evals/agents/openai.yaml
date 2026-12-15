@@ -1,0 +1,15 @@
+interface:
+  display_name: "Set Up Evals"
+  short_description: "Draft and save evals for each surface"
+  default_prompt: "Use $set-up-evals to set up evals for our SDK and API."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "lightsage"
+      description: "Lightsage eval, agent and competitor tools"
+      transport: "streamable_http"
+      url: "https://mcp.lightsage.com/mcp"
+
+policy:
+  allow_implicit_invocation: true

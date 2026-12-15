@@ -80,11 +80,17 @@ Choose the skills and supported agents you want when prompted.
 |---|---|
 | [`get-started`](./skills/get-started) | Check the Lightsage connection and point to the right skill |
 | [`set-up-prompts`](./skills/set-up-prompts) | Draft topics and prompts with you, then save them with their platforms and schedule |
+| [`set-up-evals`](./skills/set-up-evals) | Draft evals for each surface you ship and Agent Preference evals against competitors, then save them |
 | [`run-evals`](./skills/run-evals) | Run evals and prompts after showing the estimated credits, follow them to the end, and summarize the results |
 | [`investigate-eval-run`](./skills/investigate-eval-run) | Read an eval run's full trace and explain step by step what the agent did and where it went wrong |
 | [`from-prompt-runs-to-actions`](./skills/from-prompt-runs-to-actions) | Turn prompt visibility evidence, mentions, sentiment, and citations into prioritized actions |
 | [`from-eval-runs-to-actions`](./skills/from-eval-runs-to-actions) | Diagnose eval outcomes and execution evidence, then propose focused fixes and validation runs |
 | [`lightsage-cli`](./skills/lightsage-cli) | Operate Lightsage from the terminal |
+
+Ran [OpenAX](https://github.com/lightsagehq/openax) first? With Lightsage
+connected, ask your agent to "set up Lightsage from my OpenAX results".
+`get-started` reads `ax/lightsage-bundle.json` and saves its prompts, evals
+and tasks to your workspace.
 
 ## MCP Server
 

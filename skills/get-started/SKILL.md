@@ -22,6 +22,22 @@ status.
   connected, tell them to connect again and choose the right organization.
   Connecting again replaces the organization the existing connection uses.
 
+## Bring in OpenAX results
+
+If the working directory has `ax/lightsage-bundle.json` (written by the free
+OpenAX skill, `"schema": "openax.bundle/v1"`), offer to bring it into the
+connected organization first. Say what it holds (counts of topics, prompts,
+evals, Agent Preference evals and tasks) and ask before saving anything. Then,
+in order:
+
+1. `set-up-prompts` with the bundle's topics and prompts.
+2. `set-up-evals` with its evals and Agent Preference evals.
+3. Each of its `tasks` with the available **create task** operation: `title`,
+   `task_type`, `action_type`, `effort` and `priority` as given, and `why`
+   plus each evidence `summary` as the `description`.
+
+Nothing runs after the import. Offer `run-evals` for a first run.
+
 ## Point to the right workflow
 
 Ask what the user wants to do if they have not said, then hand off:
@@ -33,6 +49,8 @@ Ask what the user wants to do if they have not said, then hand off:
   `from-eval-runs-to-actions`.
 - **Start tracking prompts, or change which platforms run them and how
   often** — use `set-up-prompts`.
+- **Test whether coding agents can build with their docs, API, SDK, CLI, MCP
+  server or skills, or pick them over a competitor** — use `set-up-evals`.
 - **Run or rerun an eval or prompts now** — use `run-evals`.
 - **See step by step what an agent did in one eval run** — use
   `investigate-eval-run`.
@@ -41,5 +59,4 @@ Ask what the user wants to do if they have not said, then hand off:
   explicitly ask for the command line.
 
 If the organization has no prompt runs or eval runs yet, say so plainly and
-offer `set-up-prompts`, or point to the Lightsage dashboard at
-https://app.lightsage.com to set up evals.
+offer `set-up-prompts` and `set-up-evals`.
