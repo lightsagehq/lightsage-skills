@@ -58,9 +58,10 @@ page, which you name when you show it to the user.
 IDs from **list agents**; never build them yourself.
 
 Set `surface` to the surface and `covers` to the operations, commands or tools
-the eval tests. For `mcp` evals, add the server to `mcps`; it usually needs a
-key, which the user adds in the app. For `skills` evals, put the skill's
-install command in `setup_commands`.
+the eval tests. For `mcp` evals, add the server to `mcps` with its name, type
+and URL. If it needs a key, write the header as a reference to a secret, such
+as `{"Authorization": "Bearer ${LUMEN_API_KEY}"}`, never the key itself. For
+`skills` evals, put the skill's install command in `setup_commands`.
 
 Before showing them, score each prompt 1 to 10: would a developer type this,
 word for word, to a coding agent? Rewrite anything under 8.
@@ -75,7 +76,10 @@ product, and never name either one:
 - Build: "Add password reset emails to a new Express app."
 
 The competitor must be one **list Agent Preference competitors** returns. If
-it isn't, tell the user to add it in Lightsage first, and skip that eval.
+it isn't, add it with the available **create competitor** operation (name and
+domain) once the user approves, then use its ID. If that operation isn't
+available, tell the user to add the competitor in Lightsage and skip that
+eval.
 
 ## Review, then save
 
@@ -107,13 +111,15 @@ changes:
   harness from **list agents**, and say which model you picked.
 - `start.repository` and `start.setup_commands` go to `repository` and
   `setup_commands`.
-- `mcps` list header and environment variable names only. Save the eval
-  without them and tell the user to add the server and its key in the app.
+- `mcps` go to `mcps` as they are. Their header and env values already
+  reference secrets as `${NAME}`.
 - For Agent Preference evals, match `competitor` (a domain) to a tracked
-  competitor's domain.
+  competitor's domain, or create it from the bundle's `competitors`.
 
 ## Report
 
 List what you created: evals by surface, Agent Preference evals by
-competitor, and anything skipped and why. Link the user to
+competitor, and anything skipped and why. If an eval references secrets, name
+each one and tell the user to set it under Environments in Lightsage before
+the first run. Never ask the user to paste a key into the chat. Link the user to
 https://app.lightsage.com to see them, then offer `run-evals` to run them once.
