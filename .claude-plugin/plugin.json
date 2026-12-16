@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "lightsage",
-  "description": "Turn prompt-run and eval evidence into prioritized, verifiable actions",
-  "version": "0.1.2",
+  "description": "Set up prompts and evals, run them, and turn the results into prioritized, verifiable actions",
+  "version": "0.2.0",
   "mcpServers": {
     "lightsage": {
       "type": "http",

@@ -56,11 +56,7 @@ edit them. Don't save anything until they do.
 1. Create each new topic with the available **create prompt topic** operation.
 2. Create the prompts in one batch with the available **create prompts**
    operation, each linked to its topic. The batch can partly succeed: report
-   what was created and every item that failed, with its reason. If every
-   prompt fails with "Organization prompt language and region defaults are
-   required", the organization has no default language or region, and the
-   API can't save prompts for it yet. Stop, and give the user the approved
-   prompts to add in Prompts at https://app.lightsage.com, which works.
+   what was created and every item that failed, with its reason.
 
 ## Choose platforms and schedule
 

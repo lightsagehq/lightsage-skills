@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "lightsage",
-  "version": "0.1.2",
-  "description": "Turn prompt-run and eval evidence into prioritized, verifiable actions",
+  "version": "0.2.0",
+  "description": "Set up prompts and evals, run them, and turn the results into prioritized, verifiable actions",
   "author": {
     "name": "Lightsage",
     "url": "https://lightsage.com"
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Lightsage",
         "shortDescription": "Agent discovery and usability",
-        "longDescription": "Lightsage shows how AI assistants and coding agents talk about and use your product. With this plugin you can review your stored prompt runs to see where your brand is mentioned, recommended, and cited, diagnose eval runs that failed or regressed, and get a short list of prioritized actions backed by that evidence. It is for marketing, developer relations, and product teams who already use Lightsage. The plugin works on the Lightsage organization you choose when you sign in, and it needs a Lightsage account. It analyzes runs you already have; start new prompt runs from the Lightsage dashboard.",
+        "longDescription": "Lightsage shows how AI assistants and coding agents talk about and use your product. With this plugin you can set up the prompts and evals Lightsage tracks, run them after seeing the estimated usage-based credits, read an eval run's trace step by step to see where an agent went wrong, review your prompt runs to see where your brand is mentioned, recommended, and cited, and get a short list of prioritized actions backed by that evidence. It is for marketing, developer relations, and product teams. The plugin works on the Lightsage organization you choose when you sign in, and it needs a Lightsage account.",
         "developerName": "Lightsage",
         "category": "Developer Tools",
         "capabilities": [
@@ -34,9 +34,9 @@
         "privacyPolicyURL": "https://lightsage.com/privacy",
         "termsOfServiceURL": "https://lightsage.com/terms",
         "defaultPrompt": [
-          "Review my recent prompt runs and recommend the three highest-impact actions.",
+          "Set up evals for each surface we ship and run them.",
           "Diagnose my latest failed eval and propose the smallest useful fix.",
-          "Which competitors do AI assistants recommend instead of us, and why?"
+          "Review my recent prompt runs and recommend the three highest-impact actions."
         ],
         "brandColor": "#000000",
         "composerIcon": "./assets/lightsage-icon.png",
@@ -45,7 +45,7 @@
         "logoDark": "./assets/lightsage-icon.png"
       },
       "publication": {
-        "release_notes": "Removes the command-line skill from this package. The Lightsage MCP server no longer takes environment variables or MCP server headers in tool inputs; run settings come from the environments and MCP servers saved in the Lightsage app. Renames tools whose names did not match what they do, asks for confirmation before runs that use usage-based credits, and the privacy policy now covers AI assistant connections."
+        "release_notes": "Adds skills to set up prompts and evals, run evals and prompts after showing the estimated usage-based credits, and read an eval run's trace step by step to explain where the agent went wrong. Get started now points to these skills, and can save the prompts, evals and tasks from an OpenAX run to your workspace."
       }
     }
   }
