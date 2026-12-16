@@ -1,7 +1,7 @@
 {
   "name": "lightsage",
-  "version": "0.1.2",
-  "description": "Lightsage skills for Grok — analyze prompt runs and eval results, diagnose patterns, and turn evidence into prioritized actions.",
+  "version": "0.2.0",
+  "description": "Lightsage skills for Grok — set up and run prompts and evals, read eval traces, and turn evidence into prioritized actions.",
   "logo": "assets/lightsage-logo.svg",
   "author": {
     "name": "Lightsage",

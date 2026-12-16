@@ -10,8 +10,7 @@
   "plugins": [
     {
       "name": "lightsage",
-      "description": "Turn prompt-run and eval evidence into prioritized, verifiable actions",
-      "version": "0.1.0",
+      "description": "Set up prompts and evals, run them, and turn the results into prioritized, verifiable actions",
       "source": "./",
       "category": "developer-tools",
       "homepage": "https://lightsage.com/docs",

@@ -1,8 +1,8 @@
 {
   "name": "lightsage",
   "displayName": "Lightsage",
-  "description": "Skills and MCP server for Lightsage — analyze prompt runs and eval evidence, diagnose issues, and turn findings into prioritized actions.",
-  "version": "0.1.2",
+  "description": "Skills and MCP server for Lightsage — set up and run prompts and evals, read eval traces, and turn findings into prioritized actions.",
+  "version": "0.2.0",
   "logo": "assets/lightsage-logo.svg",
   "author": {
     "name": "Lightsage",
