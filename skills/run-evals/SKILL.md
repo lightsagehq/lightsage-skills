@@ -25,6 +25,9 @@ If the interface is unavailable or unauthenticated, use `get-started` and stop.
 - **A rerun:** use the eval and agents of the run the user names, from the
   available **list eval runs** operation.
 
+To run an eval every day or week instead of once, use `set-up-evals`, which
+puts it on a schedule.
+
 Don't invent an eval. If the user wants a new one, say so and ask whether to
 create it first.
 

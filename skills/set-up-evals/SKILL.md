@@ -1,6 +1,6 @@
 ---
 name: set-up-evals
-description: Set up Lightsage evals - draft custom evals (a Prompt, Evaluation criteria from the docs, and Agents) for each surface a product ships, and Agent Preference evals against its competitors, review them with the user, then save them. Also saves the evals in an OpenAX bundle (ax/lightsage-bundle.json). Use when a user wants to test whether coding agents can build with their docs, API, SDK, CLI, MCP server or skills, wants to compare agents' choice of them against a competitor, or wants to bring OpenAX evals into Lightsage. Do not use to run evals or read their results.
+description: Set up Lightsage evals - draft custom evals (a Prompt, Evaluation criteria from the docs, and Agents) for each surface a product ships, and Agent Preference evals against its competitors, review them with the user, then save them, on a recurring schedule if the user wants to track them over time. Also saves the evals in an OpenAX bundle (ax/lightsage-bundle.json). Use when a user wants to test whether coding agents can build with their docs, API, SDK, CLI, MCP server or skills, wants to compare agents' choice of them against a competitor, wants an eval to run daily or weekly, or wants to bring OpenAX evals into Lightsage. Do not use to run evals or read their results.
 ---
 
 # Set up evals
@@ -94,8 +94,30 @@ ask the user to approve or edit them. Don't save anything until they do.
    `agent`.
 
 Report each one that failed, with its reason, and carry on with the rest.
-Saving an eval doesn't run it. Running spends usage-based credits; hand off to
-`run-evals`, which shows the cost and asks first.
+Saving an eval without a schedule doesn't run it. Running spends usage-based
+credits; hand off to `run-evals`, which shows the cost and asks first.
+
+## Track evals over time
+
+When the user wants an eval to repeat, put it on a schedule instead of
+rerunning it by hand. Never turn a schedule on unless the user asked for it or
+agreed to it: every scheduled run spends usage-based credits.
+
+1. Confirm which evals, how often (`daily`, `every_other_day` or `weekly`) and
+   on which agents. Suggest `weekly` unless the user needs more. Scheduled runs
+   use the agents saved on the eval, so it needs at least one.
+2. Show what one run of an existing eval costs with the available **preview
+   eval run** operation, and how many runs a month the schedule adds.
+3. Once the user agrees, send `schedule` with `enabled: true` and the
+   `frequency`, in the **create eval** or **update eval** operation (or the
+   Agent Preference ones).
+4. Tell the user the returned `next_run_at`. Runs start at 09:00 UTC, weekly
+   ones on Mondays.
+
+To stop, send `schedule` with `enabled: false`; the eval and its results stay.
+If `skip_reason` is set, the last scheduled run didn't start: say why. If the
+operations don't accept `schedule`, tell the user to set it on the eval's page
+in Lightsage.
 
 ## From an OpenAX bundle
 
@@ -119,7 +141,8 @@ changes:
 ## Report
 
 List what you created: evals by surface, Agent Preference evals by
-competitor, and anything skipped and why. If an eval references secrets, name
+competitor, the schedule of each one that has one, and anything skipped and
+why. If an eval references secrets, name
 each one and tell the user to set it under Environments in Lightsage before
 the first run. Never ask the user to paste a key into the chat. Link the user to
 https://app.lightsage.com to see them, then offer `run-evals` to run them once.
