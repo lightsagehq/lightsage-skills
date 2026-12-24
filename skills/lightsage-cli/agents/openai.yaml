@@ -1,7 +1,7 @@
 interface:
   display_name: "Lightsage CLI"
-  short_description: "Operate Lightsage from a terminal or CI"
-  default_prompt: "Use $lightsage-cli to inspect my Lightsage workspace from the terminal."
+  short_description: "Test a product locally or manage hosted evals"
+  default_prompt: "Use $lightsage-cli to draft a local quickstart test and show me the plan before running it."
 
 policy:
   products:
