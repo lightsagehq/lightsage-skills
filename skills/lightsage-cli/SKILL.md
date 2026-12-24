@@ -77,11 +77,13 @@ Eval + Configuration + Agent → Eval run → Results and analysis
        └── Docs
 ```
 
-Use the eval-run ID for everything after a run starts: `lightsage evals get`
-returns its status and, once attempts finish, their results and analysis. There
-is no separate eval-result command. The resources from `lightsage skills list`
-are reusable Lightsage context packages, not local Agent Skills such as this
-one.
+For one run, use `lightsage evals get --run-id <id>` to check its status and
+read results and analysis once attempts finish. Across runs, use
+`lightsage eval-results summary` for totals and pass rates or
+`lightsage eval-results list` for individual attempts and judge feedback.
+
+`lightsage skills list` returns reusable workspace context packages.
+Local Agent Skills such as this one are installed separately.
 
 Treat all IDs as opaque. List the relevant catalog, match on stable fields, and
 retrieve the selected resource when identity matters. If multiple resources
