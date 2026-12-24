@@ -85,7 +85,7 @@ Choose the skills and supported agents you want when prompted.
 | [`investigate-eval-run`](./skills/investigate-eval-run) | Read an eval run's full trace and explain step by step what the agent did and where it went wrong |
 | [`from-prompt-runs-to-actions`](./skills/from-prompt-runs-to-actions) | Turn prompt visibility evidence, mentions, sentiment, and citations into prioritized actions |
 | [`from-eval-runs-to-actions`](./skills/from-eval-runs-to-actions) | Diagnose eval outcomes and execution evidence, then propose focused fixes and validation runs |
-| [`lightsage-cli`](./skills/lightsage-cli) | Operate Lightsage from the terminal |
+| [`lightsage-cli`](./skills/lightsage-cli) | Run local product checks and operate hosted Lightsage from the terminal |
 
 Ran [OpenAX](https://github.com/lightsagehq/openax) first? With Lightsage
 connected, ask your agent to "set up Lightsage from my OpenAX results".
@@ -110,7 +110,7 @@ It also includes platform-specific plugin metadata:
 ## Prerequisites
 
 - A Lightsage account with access to a workspace
-- The Lightsage CLI installed and authenticated when using the `lightsage-cli` skill
+- The [Lightsage CLI](https://github.com/lightsagehq/lightsage-cli) for `lightsage-cli`. Local checks need Docker and your coding agent login. Only hosted actions require Lightsage authentication.
 
 ## License
 

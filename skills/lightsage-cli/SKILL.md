@@ -1,14 +1,35 @@
 ---
 name: lightsage-cli
-description: Operate and troubleshoot Lightsage from a terminal, shell script, or CI workflow. Use only when the user explicitly asks for the `lightsage` CLI, command-line execution, scripting, or CI/CD. Do not use for outcome analysis that can be completed through a connected Lightsage MCP capability.
+description: Use the Lightsage CLI to test how agents find, choose and use a product locally, draft or fix lightsage.yaml, investigate a failed quickstart, compare runs, or operate a Lightsage workspace from a terminal or CI.
 ---
 
 # Lightsage CLI
 
 Use the installed CLI to carry out the user's Lightsage task accurately and
-safely. Teach CLI mechanics; leave goal-oriented journeys to workflow skills.
+safely. Start in the project directory. Check `lightsage version` and use
+`lightsage instructions` for the local workflow supported by this binary.
 
-## Operating loop
+## Test a product locally
+
+Local checks use Docker and the user's agent login. No Lightsage account is
+required. If the local commands are missing, point to the [CLI quickstart](https://lightsage.com/docs/agent-onboarding/lightsage-cli)
+for upgrade instructions.
+
+1. Run `lightsage doctor` and `lightsage agents -o json`. Choose only runnable
+   agents. Explain any missing prerequisites without asking for credentials.
+2. Read the project's `lightsage.yaml`. If absent, use `lightsage draft <domain>`
+   and its brief in `.lightsage/draft/brief.md` to write the plan. Keep discovery
+   questions unbranded, compare one alternative per preference question and use
+   real tasks for Experience. Run `lightsage validate`.
+3. Show the plan and get approval before using agent tokens. Run `lightsage check`
+   for a sample or `lightsage check --full` for the complete plan.
+4. Inspect the answer and trace in `.lightsage/`. Report evidence for the first
+   failure. After a fix, use `lightsage eval run --failed` and `lightsage compare`
+   for Experience. For Preference, repeat the same plan and compare the picks.
+5. Keep results local unless the user asks to upload. Use the hosted steps
+   below only for workspace actions.
+
+## Hosted commands
 
 1. Understand the user's intended outcome.
 2. Check only the prerequisites needed, then discover the current command and
@@ -56,11 +77,13 @@ Eval + Configuration + Agent → Eval run → Results and analysis
        └── Docs
 ```
 
-Use the eval-run ID for everything after a run starts: `lightsage evals get`
-returns its status and, once attempts finish, their results and analysis. There
-is no separate eval-result command. The resources from `lightsage skills list`
-are reusable Lightsage context packages, not local Agent Skills such as this
-one.
+For one run, use `lightsage evals get --run-id <id>` to check its status and
+read results and analysis once attempts finish. Across runs, use
+`lightsage eval-results summary` for totals and pass rates or
+`lightsage eval-results list` for individual attempts and judge feedback.
+
+`lightsage skills list` returns reusable workspace context packages.
+Local Agent Skills such as this one are installed separately.
 
 Treat all IDs as opaque. List the relevant catalog, match on stable fields, and
 retrieve the selected resource when identity matters. If multiple resources
